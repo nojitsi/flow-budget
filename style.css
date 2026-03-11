@@ -1,0 +1,374 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", sans-serif;
+  background: #3a3430; /* brown-grey main background */
+  color: #f5f5f5;
+}
+
+body {
+  display: block;
+}
+
+#app {
+  width: 100%;
+  padding: 8px 8px 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sections {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  height: 33vh; /* about one third of viewport height */
+}
+
+.section {
+  background: #3c3632; /* very close to main background */
+  border-radius: 4px;
+  border: 1px solid rgba(245, 245, 245, 0.5); /* minimal light border */
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  overflow: hidden;
+}
+
+.section-header {
+  padding: 0 0 2px;
+  border-bottom: 1px solid rgba(245, 245, 245, 0.25);
+  margin-bottom: 2px;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #f5f5f5;
+}
+
+.section-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.scrollable {
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.scrollable::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollable::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollable::-webkit-scrollbar-thumb {
+  background: rgba(75, 85, 99, 0.8);
+  border-radius: 999px;
+}
+
+.field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 0 2px;
+}
+
+.field-row label {
+  font-size: 11px;
+  color: #d4d4d4;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.field-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.field-controls.dual {
+  flex-wrap: nowrap;
+}
+
+.numeric-input {
+  flex: 1;
+  min-width: 0;
+  background: #322d29;
+  border-radius: 3px;
+  border: 1px solid rgba(230, 230, 230, 0.4);
+  padding: 2px 4px;
+  color: #f5f5f5;
+  font-size: 12px;
+  outline: none;
+  text-align: right;
+}
+
+.text-input {
+  flex: 1.2;
+  min-width: 0;
+  background: #322d29;
+  border-radius: 3px;
+  border: 1px solid rgba(230, 230, 230, 0.4);
+  padding: 2px 4px;
+  color: #f5f5f5;
+  font-size: 12px;
+  outline: none;
+  text-align: left;
+}
+
+.text-input:focus {
+  border-color: #d4d4d4;
+}
+
+.text-input::placeholder {
+  color: #8c827b;
+}
+
+.numeric-input:focus {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.4);
+}
+
+.numeric-input::placeholder {
+  color: #6b7280;
+}
+
+.icon-button {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  cursor: pointer;
+  background: #322d29;
+  color: #f5f5f5;
+  transition: background 0.1s ease, border-color 0.1s ease;
+}
+
+.icon-button.confirm {
+  border-color: rgba(120, 190, 130, 0.8);
+}
+
+.icon-button.delete {
+  border-color: rgba(210, 110, 110, 0.8);
+}
+
+.icon-button:hover {
+  background: #463f3a;
+}
+
+.icon-button.confirm:hover {
+  background: #3e463d;
+}
+
+.icon-button.delete:hover {
+  background: #4a3838;
+}
+
+.icon-button:active {
+  background: #2b2622;
+}
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 2px 0 2px;
+}
+
+.entry {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px 3px 3px;
+  border-radius: 3px;
+  background: #322d29;
+  border: 1px solid rgba(230, 230, 230, 0.3);
+}
+
+.entry-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #d4d4d4;
+}
+
+.entry-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.entry-value {
+  font-size: 11px;
+  color: #f5f5f5;
+}
+
+.entry-label {
+  font-size: 11px;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dual-inputs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+
+.dual-input-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dual-input-row span {
+  font-size: 10px;
+  color: #d4d4d4;
+  white-space: nowrap;
+}
+
+.current-value {
+  font-size: 11px;
+  color: #d4d4d4;
+  padding: 2px 0 2px;
+}
+
+.current-value span {
+  color: #f5f5f5;
+}
+
+/* Summary pane: same column widths as sections, under pane, no borders */
+.summary-pane {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px 0 0;
+}
+
+.section-summary {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  height: 90px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.summary-circle-row {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.summary-circle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transition: left 0.5s ease, top 0.5s ease, transform 0.45s ease;
+  transform: translate(-50%, -50%);
+}
+
+.summary-circle.income {
+  background: #f7931a; /* BTC orange */
+  box-shadow: 0 0 8px rgba(247, 147, 26, 0.8);
+}
+
+.summary-circle.debt {
+  background: #e8a8a8; /* whitish red */
+  box-shadow: 0 0 8px rgba(232, 168, 168, 0.8);
+}
+
+.summary-circle.balance {
+  background: #c8c4c0; /* whitish grey */
+  box-shadow: 0 0 8px rgba(200, 196, 192, 0.8);
+}
+
+.summary-circle.investment {
+  background: #a8d8b0; /* whitish green */
+  box-shadow: 0 0 8px rgba(168, 216, 176, 0.8);
+}
+
+.summary-circle.investment-gain {
+  background: #5dd879; /* brighter green for gain (current > invested) */
+  box-shadow: 0 0 8px rgba(93, 216, 121, 0.8);
+}
+
+/* Spinning circle wrapper for Debt */
+.summary-circle-wrapper {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center center;
+  animation: summary-spin 8s linear infinite;
+}
+
+.section-summary[data-spin="off"] .summary-circle-wrapper {
+  animation-play-state: paused;
+}
+
+@keyframes summary-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Floating trapezium wrapper for Investment */
+.summary-trapezium-wrapper {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center center;
+  animation: summary-float 3s ease-in-out infinite alternate;
+}
+
+.section-summary[data-float="off"] .summary-trapezium-wrapper {
+  animation-play-state: paused;
+}
+
+@keyframes summary-float {
+  from {
+    transform: translate(-50%, -50%) translateY(-8px);
+  }
+  to {
+    transform: translate(-50%, -50%) translateY(12px);
+  }
+}
+
+@media (max-width: 1024px) {
+  #app {
+    width: 100%;
+    padding: 4px;
+  }
+}
+

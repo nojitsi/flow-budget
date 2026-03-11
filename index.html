@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Flow</title>
+    <meta name="viewport" content="width=1280" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <main class="sections">
+        <!-- Income -->
+        <section class="section">
+          <header class="section-header">
+            <h2>Income</h2>
+          </header>
+          <div class="section-body scrollable" id="income-section">
+            <div class="field-row">
+              <label for="income-input">Per month income ($)</label>
+              <div class="field-controls">
+                <input
+                  id="income-input"
+                  class="numeric-input"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button
+                  id="income-save"
+                  class="icon-button confirm"
+                  title="Save income"
+                >
+                  ✓
+                </button>
+                <button
+                  id="income-clear"
+                  class="icon-button delete"
+                  title="Clear income"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+            <div class="current-value">
+              <span id="income-display">$0</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Debt -->
+        <section class="section">
+          <header class="section-header">
+            <h2>Debt</h2>
+          </header>
+          <div class="section-body scrollable" id="debt-section">
+            <div class="field-row">
+              <label for="debt-new-input">Add debt</label>
+              <div class="field-controls">
+                <input
+                  id="debt-new-name"
+                  class="text-input"
+                  placeholder="Name"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <input
+                  id="debt-new-input"
+                  class="numeric-input"
+                  placeholder="Amount ($)"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button
+                  id="debt-add"
+                  class="icon-button confirm"
+                  title="Add debt entry"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+            <div id="debt-entries" class="entries"></div>
+          </div>
+        </section>
+
+        <!-- Balance -->
+        <section class="section">
+          <header class="section-header">
+            <h2>Balance</h2>
+          </header>
+          <div class="section-body scrollable" id="balance-section">
+            <div class="field-row">
+              <label for="balance-new-input">Add balance</label>
+              <div class="field-controls">
+                <input
+                  id="balance-new-name"
+                  class="text-input"
+                  placeholder="Name"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <input
+                  id="balance-new-input"
+                  class="numeric-input"
+                  placeholder="Amount ($)"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button
+                  id="balance-add"
+                  class="icon-button confirm"
+                  title="Add balance entry"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+            <div id="balance-entries" class="entries"></div>
+          </div>
+        </section>
+
+        <!-- Investment -->
+        <section class="section">
+          <header class="section-header">
+            <h2>Investment</h2>
+          </header>
+          <div class="section-body scrollable" id="investment-section">
+            <div class="field-row">
+              <label for="investment-new-current">Add investment</label>
+              <div class="field-controls dual">
+                <input
+                  id="investment-new-name"
+                  class="text-input"
+                  placeholder="Name"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <input
+                  id="investment-new-current"
+                  class="numeric-input"
+                  placeholder="Current value ($)"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <input
+                  id="investment-new-total"
+                  class="numeric-input"
+                  placeholder="Total invested ($)"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button
+                  id="investment-add"
+                  class="icon-button confirm"
+                  title="Add investment entry"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+            <div id="investment-entries" class="entries"></div>
+          </div>
+        </section>
+      </main>
+      <div class="summary-pane" aria-hidden="true">
+        <div class="section-summary" id="income-summary"></div>
+        <div class="section-summary" id="debt-summary"></div>
+        <div class="section-summary" id="balance-summary"></div>
+        <div class="section-summary" id="investment-summary"></div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
+
