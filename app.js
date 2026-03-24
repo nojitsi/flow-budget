@@ -782,12 +782,11 @@ window.addEventListener("DOMContentLoaded", () => {
     const n = dots.length;
     if (!n) return;
 
-    // Triangle as horizontal rows:
-    // row 0 (top) has 1 dot (the tip), row 1 has 2, row 2 has 3, ...
-    // Rows go from top to bottom, dots in each row go right -> left,
-    // so the triangle tip is at the top-right of the figure.
+    // Build an upright isosceles right triangle (tip pointing up),
+    // then rotate the whole formation 90 degrees to the right
+    // so it becomes a "spaceship" pointing right.
 
-    // How many rows can we fill with 1 + 2 + ... + rows <= n ?
+    // Determine number of rows using triangular numbers: 1 + 2 + ... + rows >= n.
     let rows = 0;
     let used = 0;
     while (used < n) {
@@ -795,35 +794,28 @@ window.addEventListener("DOMContentLoaded", () => {
       used += rows;
     }
 
-    const marginX = DOT_SIZE * 2;
-    const marginY = DOT_SIZE * 2;
-
-    const availableWidth = Math.max(rect.width - marginX * 2, DOT_SPACING);
-    const availableHeight = Math.max(rect.height - marginY * 2, DOT_SPACING);
+    const margin = DOT_SIZE * 2;
+    const availableWidth = Math.max(rect.width - margin * 2, DOT_SPACING);
+    const availableHeight = Math.max(rect.height - margin * 2, DOT_SPACING);
 
     const rawGap = DOT_SPACING;
-    const maxRowCount = rows; // max dots in the last row (roughly)
     const hGap =
-      maxRowCount > 1
-        ? Math.min(rawGap, availableWidth / (maxRowCount - 1))
-        : 0;
+      rows > 1 ? Math.min(rawGap, availableWidth / (rows - 1)) : 0;
     const vGap =
       rows > 1 ? Math.min(rawGap, availableHeight / (rows - 1)) : 0;
 
     const totalHeight = (rows - 1) * vGap;
+    const centerX = rect.width / 2;
     const centerY = rect.height / 2;
     const topY = centerY - totalHeight / 2;
 
-    const rightEdge = rect.width - marginX; // keep margin on right
-
+    // Step 1: upright triangle (tip at top-center).
     const positions = [];
     used = 0;
-
     for (let r = 0; r < rows && used < n; r++) {
       const rowCount = Math.min(r + 1, n - used);
       const rowWidth = (rowCount - 1) * hGap;
-      // Align right: last dot at rightEdge, others to the left
-      const startX = rightEdge - rowWidth;
+      const startX = centerX - rowWidth / 2;
       const y = topY + r * vGap;
 
       for (let i = 0; i < rowCount; i++) {
@@ -833,11 +825,53 @@ window.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    positions.forEach((p, i) => {
+    // Step 2: rotate positions 90 degrees to the right around their center.
+    let minX = Infinity,
+      maxX = -Infinity,
+      minY = Infinity,
+      maxY = -Infinity;
+    positions.forEach((p) => {
+      if (p.x < minX) minX = p.x;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.y > maxY) maxY = p.y;
+    });
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+
+    const rotated = positions.map((p) => {
+      const dx = p.x - cx;
+      const dy = p.y - cy;
+      // 90deg right rotation: (x', y') = (cx + dy, cy - dx)
+      return {
+        x: cx + dy,
+        y: cy - dx,
+      };
+    });
+
+    // Step 3: recenter rotated shape inside container.
+    let rMinX = Infinity,
+      rMaxX = -Infinity,
+      rMinY = Infinity,
+      rMaxY = -Infinity;
+    rotated.forEach((p) => {
+      if (p.x < rMinX) rMinX = p.x;
+      if (p.x > rMaxX) rMaxX = p.x;
+      if (p.y < rMinY) rMinY = p.y;
+      if (p.y > rMaxY) rMaxY = p.y;
+    });
+    const rCx = (rMinX + rMaxX) / 2;
+    const rCy = (rMinY + rMaxY) / 2;
+    const shiftX = centerX - rCx;
+    const shiftY = centerY - rCy;
+
+    rotated.forEach((p, i) => {
       const dot = dots[i];
       if (!dot) return;
-      dot.style.left = p.x + "px";
-      dot.style.top = p.y + "px";
+      const x = p.x + shiftX;
+      const y = p.y + shiftY;
+      dot.style.left = x + "px";
+      dot.style.top = y + "px";
       dot.style.transform = "translate(-50%, -50%)";
     });
   }
