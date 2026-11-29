@@ -603,6 +603,8 @@ window.addEventListener("DOMContentLoaded", () => {
 (function () {
   const DOT_SIZE = 10;
   const DOT_SPACING = 14;
+  const MIN_SUMMARY_HEIGHT = 90;
+  const SUMMARY_PAD_Y = 8;
 
   // Global mode: "linear" or "shape" – clicking any pane toggles all.
   let globalMode = "linear";
@@ -649,7 +651,32 @@ window.addEventListener("DOMContentLoaded", () => {
     return s;
   }
 
+  function linearHeightForCount(count) {
+    if (count <= 0) return MIN_SUMMARY_HEIGHT;
+    const cols = Math.min(count, CIRCLES_PER_ROW);
+    const rows = Math.ceil(count / cols);
+    const content = DOT_SIZE + Math.max(0, rows - 1) * DOT_SPACING;
+    return Math.max(MIN_SUMMARY_HEIGHT, content + SUMMARY_PAD_Y * 2);
+  }
+
+  function sizeAllSummaryContainers() {
+    let maxH = MIN_SUMMARY_HEIGHT;
+    Object.keys(SUMMARY_CONFIGS).forEach((id) => {
+      const container = document.getElementById(id);
+      if (!container) return;
+      const cfg = SUMMARY_CONFIGS[id];
+      const count = getDots(container, cfg.selector).length;
+      maxH = Math.max(maxH, linearHeightForCount(count));
+    });
+    Object.keys(SUMMARY_CONFIGS).forEach((id) => {
+      const container = document.getElementById(id);
+      if (!container) return;
+      container.style.height = maxH + "px";
+    });
+  }
+
   function initSummaryShapes() {
+    sizeAllSummaryContainers();
     Object.keys(SUMMARY_CONFIGS).forEach((id) => {
       const container = document.getElementById(id);
       if (!container || container.dataset.shapesInited === "true") return;
@@ -1079,6 +1106,7 @@ window.addEventListener("DOMContentLoaded", () => {
   // Expose a helper so summary rendering can force fresh linear layout.
   window.resetSummaryShapesLinear = function () {
     globalMode = "linear";
+    sizeAllSummaryContainers();
     Object.keys(SUMMARY_CONFIGS).forEach((id) => {
       const container = document.getElementById(id);
       if (!container) return;
